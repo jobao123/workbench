@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盐城华莱士涂装</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plaster: #F7F1F5;
+    --plaster2: #EBDDE6;
+    --paper: #FFF8F1;
+    --ink: #26141F;
+    --muted: #6B4A5A;
+    --no: #9B1678;
+    --c400: #FF3EB2;
+    --c800: #6A3FF0;
+    --skirting: #E7D5DE;
+    --floor: #E4D0DB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--plaster); color: var(--ink); }
+  body { font-family: "Noto Sans SC", sans-serif; }
+  .nowrap { white-space: nowrap; }
+
+  .scene {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #FBF6F9 0%, var(--plaster) 40%, var(--plaster2) 100%);
+  }
+  .scene::after {
+    content: "";
+    pointer-events: none;
+    position: absolute; inset: 0;
+    opacity: .26;
+    z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.34  0 0 0 0 0.44  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+
+  .paints { position: absolute; inset: 0 0 120px 0; z-index: 0; pointer-events: none; }
+  .wash {
+    position: absolute;
+    inset: -10% -12% 0 -12%;
+    background:
+      linear-gradient(108deg, #FF6AC8 0%, #FF3EB2 28%, #E04AF0 50%, #A078FF 74%, #6A3FF0 100%);
+    filter: url(#rollerNap);
+    opacity: .98;
+  }
+  /* Wide, flat-ended brush/roller courses. Slight diagonal, not hanging rolls. */
+  .stroke {
+    position: absolute;
+    filter: url(#brushEdge);
+  }
+  /* A high course so the upper wall is brushed, not a flat wash. */
+  .s0 {
+    left: -16%; top: -12%; width: 138%; height: 24%;
+    transform: rotate(-8deg);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.16) 0%, transparent 34%, rgba(80,10,60,.10) 100%),
+      linear-gradient(90deg, #FF6AC8 0%, #FF3EB2 46%, #E04AF0 100%);
+    clip-path: polygon(0% 22%, 10% 4%, 32% 16%, 54% 0%, 76% 18%, 94% 2%, 100% 24%, 100% 90%, 80% 100%, 56% 82%, 34% 100%, 12% 84%, 0% 96%);
+    opacity: .62;
+  }
+  .s1 {
+    left: -18%; top: -6%; width: 136%; height: 26%;
+    transform: rotate(-7deg);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.14) 0%, transparent 30%, rgba(80,10,60,.10) 100%),
+      linear-gradient(90deg, #FF6AC8 0%, #FF3EB2 40%, #E04AF0 78%, #C070FF 100%);
+    clip-path: polygon(0% 18%, 6% 4%, 24% 14%, 48% 0%, 72% 16%, 90% 2%, 100% 20%, 100% 86%, 88% 100%, 64% 82%, 40% 100%, 18% 84%, 0% 96%);
+    opacity: .78;
+  }
+  .s2 {
+    left: -20%; top: 16%; width: 140%; height: 28%;
+    transform: rotate(-5deg);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.12) 0%, transparent 32%, rgba(60,10,80,.12) 100%),
+      linear-gradient(90deg, #FF3EB2 0%, #F020A0 32%, #E04AF0 62%, #A078FF 100%);
+    clip-path: polygon(0% 10%, 14% 0%, 36% 16%, 58% 2%, 80% 18%, 100% 6%, 100% 88%, 82% 100%, 60% 80%, 38% 100%, 16% 78%, 0% 94%);
+    opacity: .7;
+  }
+  .s3 {
+    left: -16%; top: 38%; width: 138%; height: 27%;
+    transform: rotate(-6.5deg);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.12) 0%, transparent 30%, rgba(40,10,90,.12) 100%),
+      linear-gradient(90deg, #FF3EB2 0%, #E04AF0 42%, #A078FF 72%, #6A3FF0 100%);
+    clip-path: polygon(0% 22%, 12% 4%, 34% 18%, 56% 0%, 78% 20%, 100% 8%, 100% 84%, 86% 100%, 64% 80%, 42% 98%, 20% 78%, 0% 92%);
+    opacity: .74;
+  }
+  .s4 {
+    left: -18%; top: 58%; width: 140%; height: 30%;
+    transform: rotate(-4.5deg);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.12) 0%, transparent 30%, rgba(40,10,90,.14) 100%),
+      linear-gradient(90deg, #F020A0 0%, #E04AF0 36%, #8B5CFF 70%, #6A3FF0 100%);
+    clip-path: polygon(0% 16%, 18% 0%, 40% 18%, 62% 2%, 84% 16%, 100% 4%, 100% 86%, 78% 100%, 54% 80%, 32% 100%, 10% 82%, 0% 94%);
+    opacity: .72;
+  }
+  .s5 {
+    left: -20%; top: 78%; width: 142%; height: 32%;
+    transform: rotate(-7deg);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.10) 0%, transparent 28%, rgba(40,10,90,.12) 100%),
+      linear-gradient(90deg, #FF8AD4 0%, #FF3EB2 28%, #A078FF 68%, #6A3FF0 100%);
+    clip-path: polygon(0% 8%, 20% 20%, 44% 0%, 68% 18%, 88% 4%, 100% 16%, 100% 100%, 0% 100%);
+    opacity: .78;
+  }
+  /* Shorter cross-passes, still angular, still directional. */
+  .s6 {
+    left: -8%; top: 24%; width: 70%; height: 14%;
+    transform: rotate(9deg);
+    background: linear-gradient(90deg, #FF6AC8 0%, #FF3EB2 60%, #E04AF0 100%);
+    clip-path: polygon(0% 30%, 8% 0%, 40% 18%, 70% 0%, 100% 24%, 96% 100%, 62% 78%, 28% 100%, 0% 80%);
+    opacity: .48;
+  }
+  .s7 {
+    right: -8%; top: 48%; width: 64%; height: 13%;
+    transform: rotate(8deg);
+    background: linear-gradient(90deg, #E04AF0 0%, #8B5CFF 50%, #6A3FF0 100%);
+    clip-path: polygon(0% 20%, 30% 0%, 70% 22%, 100% 4%, 100% 86%, 68% 100%, 30% 78%, 0% 100%);
+    opacity: .46;
+  }
+  .nap {
+    position: absolute;
+    inset: -10% -12% 0 -12%;
+    background:
+      repeating-linear-gradient(-6deg,
+        rgba(255,255,255,0) 0 4px,
+        rgba(255,255,255,.11) 5px,
+        rgba(40,10,40,.07) 6px,
+        rgba(255,255,255,0) 10px);
+    mix-blend-mode: overlay;
+    opacity: .7;
+    filter: url(#rollerNap);
+  }
+
+  .stage {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 26px 48px 0;
+  }
+
+  .topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    z-index: 4;
+    margin-bottom: 4px;
+  }
+  .shop {
+    font-family: "ZCOOL QingKe HuangYou", sans-serif;
+    font-size: 22px;
+    color: #2C1822;
+    background: rgba(255, 246, 250, .72);
+    padding: 6px 12px 5px;
+    display: inline-block;
+    box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 4px 10px rgba(40,10,30,.08);
+  }
+  .cal {
+    width: 84px;
+    background: var(--paper);
+    padding: 8px 10px 7px;
+    box-shadow: 0 6px 14px rgba(40,10,30,.14);
+    transform: rotate(2deg);
+    position: relative;
+  }
+  .cal::before {
+    content: "";
+    position: absolute;
+    top: -9px; left: 30px;
+    width: 24px; height: 12px;
+    background: #D5D0CA;
+    border-radius: 1px 1px 0 0;
+    box-shadow: 0 7px 0 #8F8B86;
+  }
+  .cal .md { font-family: "ZCOOL QingKe HuangYou", sans-serif; font-size: 18px; line-height: 1.1; }
+  .cal .dow { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .cluster {
+    position: absolute;
+    left: 40px; right: 40px;
+    top: 72px;
+    bottom: 150px;
+    z-index: 2;
+  }
+
+  .ticket {
+    position: absolute;
+    width: 214px;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    padding: 18px 16px 14px 16px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.9) inset,
+      0 10px 22px rgba(40,10,30,.16);
+    transform: rotate(var(--r, 0deg));
+    z-index: 3;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .ticket .clip {
+    position: absolute;
+    top: -16px; left: 50%;
+    width: 30px; height: 24px;
+    margin-left: -15px;
+    background:
+      linear-gradient(90deg, #5E6368 0 7px, transparent 7px 23px, #5E6368 23px),
+      linear-gradient(#D8DCE0, #8A9096);
+    border-radius: 3px 3px 2px 2px;
+    box-shadow: 0 2px 2px rgba(0,0,0,.22);
+    pointer-events: none;
+  }
+  .ticket:hover, .ticket:focus-visible {
+    transform: rotate(0deg) translateY(-10px) scale(1.03);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.9) inset,
+      0 22px 36px rgba(40,10,30,.28);
+    outline: none;
+    z-index: 6;
+  }
+  .ticket:focus-visible { outline: 2px solid var(--no); outline-offset: 3px; }
+  .ticket .no {
+    font-family: "ZCOOL QingKe HuangYou", sans-serif;
+    font-size: 28px;
+    color: var(--no);
+    display: block;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .ticket strong {
+    display: block;
+    font-weight: 500;
+    font-size: 13.5px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .ticket p { font-size: 12px; line-height: 1.5; color: #4A3040; }
+
+  .slot-0 { left: 1%; top: 78px; --r: -3.2deg; }
+  .slot-1 { left: 22%; top: 148px; --r: 2.4deg; }
+  .slot-2 { left: 46%; top: 70px; --r: -1.6deg; }
+  .slot-3 { left: 72%; top: 126px; --r: 3.1deg; }
+  .slot-4 { left: 6%; top: 300px; --r: 2.1deg; }
+  .slot-5 { left: 33%; top: 328px; --r: -2.6deg; }
+  .slot-6 { left: 58%; top: 278px; --r: 1.7deg; }
+  .slot-7 { left: 79%; top: 352px; --r: -2.2deg; width: 200px; }
+
+  .pocket {
+    position: absolute;
+    left: 4%;
+    bottom: 148px;
+    width: 220px;
+    z-index: 4;
+  }
+  .pocket-shell {
+    background: rgba(255, 248, 250, .45);
+    border: 2px solid rgba(120, 70, 90, .18);
+    border-top: 0;
+    padding: 10px 10px 8px;
+    box-shadow: inset 0 8px 10px rgba(40,10,30,.06);
+  }
+  .env {
+    background: #F7E8F0;
+    padding: 12px 12px 12px;
+    box-shadow: 0 5px 10px rgba(40,10,30,.12);
+    transform: rotate(var(--r));
+  }
+  .env + .env { margin-top: 8px; }
+  .env b { display: block; font-size: 12px; font-weight: 600; }
+  .env span { display: block; font-size: 11px; line-height: 1.45; color: var(--muted); margin-top: 3px; }
+  .e1 { --r: -3deg; }
+  .e2 { --r: 2.5deg; margin-left: 14px; }
+
+  .boards {
+    position: absolute;
+    right: 5%;
+    bottom: 136px;
+    display: flex;
+    gap: 14px;
+    z-index: 4;
+    align-items: flex-end;
+  }
+  .board {
+    width: 176px;
+    height: 116px;
+    color: #fff;
+    padding: 16px 14px;
+    position: relative;
+    transform: rotate(var(--r));
+    box-shadow:
+      8px 10px 0 rgba(40,10,30,.1),
+      0 12px 22px rgba(40,10,30,.22);
+  }
+  .board .edge {
+    position: absolute;
+    right: -7px; top: 6px; bottom: 6px;
+    width: 7px;
+    background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.28));
+  }
+  .board .amt {
+    font-family: "ZCOOL QingKe HuangYou", sans-serif;
+    font-size: 38px;
+    line-height: 1;
+  }
+  .board .who { font-size: 12px; margin-top: 8px; opacity: .94; }
+  .g400 { background: linear-gradient(150deg, #FF96D6, var(--c400) 48%, #E01890); --r: -7deg; }
+  .g800 { background: linear-gradient(150deg, #B79BFF, var(--c800) 48%, #4820D4); --r: 5deg; }
+  .board::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.32), transparent 42%);
+    pointer-events: none;
+  }
+
+  .skirting {
+    position: absolute; left: 0; right: 0; bottom: 92px;
+    height: 32px;
+    background: linear-gradient(180deg, #F0E0E8, var(--skirting));
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 -1px 0 rgba(80,30,50,.08);
+    z-index: 3;
+  }
+  .floor {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 92px;
+    background:
+      linear-gradient(180deg, #EBD6E0, var(--floor));
+    z-index: 2;
+  }
+
+  .catalog {
+    position: relative;
+    z-index: 5;
+    background:
+      linear-gradient(180deg, #E6D0DB, #EAD8E2 12%, #F0E4EA);
+    padding: 32px 48px 80px;
+    box-shadow: inset 0 10px 16px rgba(80,30,50,.06);
+  }
+  .catalog-inner { max-width: 1280px; margin: 0 auto; }
+  .catalog h2 {
+    font-family: "ZCOOL QingKe HuangYou", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 18px 0 8px;
+    color: #4A2838;
+  }
+  .catalog h2:first-child { margin-top: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .tabs a {
+    color: var(--ink);
+    text-decoration: none;
+    background: #F8F0F4;
+    padding: 7px 12px;
+    font-size: 13px;
+    box-shadow: 0 1px 0 #fff inset, 0 1px 3px rgba(40,10,30,.08);
+  }
+  .tabs a:hover, .tabs a:focus-visible {
+    background: #fff;
+    outline: 2px solid var(--no);
+    outline-offset: 2px;
+  }
+
+  @keyframes wash {
+    from { opacity: .55; }
+    to { opacity: 1; }
+  }
+  .paints { animation: wash 1.05s ease both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paints { animation: none; }
+    .ticket, .ticket:hover { transition: none; }
+  }
+
+  @media (max-width: 820px) {
+    .scene { min-height: 100vh; }
+    .stage {
+      padding: 14px 12px 0;
+      min-height: 100vh;
+    }
+    .shop { font-size: 17px; padding: 5px 9px 4px; }
+    .cal { width: 76px; padding: 6px 8px; }
+    .cal .md { font-size: 16px; }
+    .ticket { width: 168px; padding: 13px 10px 9px; }
+    .ticket .no { font-size: 22px; margin-bottom: 3px; }
+    .ticket strong { font-size: 12px; margin-bottom: 3px; }
+    .ticket p { font-size: 11px; line-height: 1.4; }
+    .ticket .clip { top: -14px; width: 24px; height: 20px; margin-left: -12px; }
+
+    /* Staggered cascade: only corner overlaps, no character covered. */
+    .slot-0 { left: 8px; top: 52px; width: 200px; --r: -3.4deg; }
+    .slot-1 { left: 178px; top: 86px; width: 196px; --r: 2.5deg; }
+    .slot-2 { left: 8px; top: 198px; width: 192px; --r: 1.5deg; }
+    .slot-3 { left: 158px; top: 268px; width: 216px; --r: -2.3deg; }
+    .slot-4 { left: 8px; top: 368px; width: 214px; --r: -1.3deg; }
+    .slot-5 { left: 152px; top: 484px; width: 222px; --r: 2.2deg; }
+    .slot-6 { left: 8px; top: 548px; width: 188px; --r: 1.8deg; }
+    .slot-7 { left: 168px; top: 592px; width: 204px; --r: -2.2deg; }
+
+    .cluster { left: 8px; right: 8px; top: 52px; bottom: 140px; }
+    .pocket {
+      left: 8px;
+      bottom: 56px;
+      width: 160px;
+    }
+    .pocket-shell { padding: 7px 7px 5px; }
+    .env { padding: 8px 8px; }
+    .e2 { margin-left: 0; }
+    .boards {
+      right: 8px;
+      bottom: 56px;
+      gap: 8px;
+    }
+    .board { width: 108px; height: 84px; padding: 10px 9px; }
+    .board .amt { font-size: 26px; }
+    .board .who { font-size: 10px; margin-top: 4px; }
+    .board .edge { right: -5px; width: 5px; }
+    .skirting { bottom: 52px; height: 20px; }
+    .floor { height: 52px; }
+    .paints { inset: 0 0 72px 0; }
+    .wash, .nap { inset: -6% -16% 0 -16%; }
+    .k1, .k2, .k3, .sh1, .sh2, .sh3 { height: 120%; }
+    .s5 { height: 36%; top: 76%; }
+    .catalog { padding: 24px 14px 64px; }
+  }
+</style>
+</head>
+<body>
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="brushEdge" x="-6%" y="-8%" width="112%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.4" numOctaves="2" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rollerNap" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.2 0.1" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .18 0" result="g"/>
+      <feBlend in="SourceGraphic" in2="g" mode="multiply"/>
+    </filter>
+  </svg>
+
+  <div class="scene">
+
+    <div class="paints" aria-hidden="true">
+      <div class="wash"></div>
+      <div class="stroke s0"></div>
+      <div class="stroke s1"></div>
+      <div class="stroke s2"></div>
+      <div class="stroke s3"></div>
+      <div class="stroke s4"></div>
+      <div class="stroke s5"></div>
+      <div class="stroke s6"></div>
+      <div class="stroke s7"></div>
+      <div class="nap"></div>
+    </div>
+
+    <div class="stage">
+      <div class="topline">
+        <div class="shop">盐城华莱士涂装</div>
+        <div class="cal">
+          <div class="md" id="cal-md">12月1日</div>
+          <div class="dow" id="cal-dow">星期二</div>
+        </div>
+      </div>
+
+      <a class="cluster" href="https://jobao123.github.io/pending-confirm/" aria-label="待确认的事"></a>
+
+      <div id="tickets">
+      <a class="ticket slot-0" href="https://jobao123.github.io/pending-confirm/">
+        <span class="clip" aria-hidden="true"></span>
+        <span class="no">38</span>
+        <strong>川祥增补第 2 期</strong>
+        <p>改成 15%（¥6,750）</p>
+      </a>
+      <a class="ticket slot-1" href="https://jobao123.github.io/pending-confirm/">
+        <span class="clip" aria-hidden="true"></span>
+        <span class="no">39</span>
+        <strong>鹏飞铸钢厂 ¥8,500</strong>
+        <p>即飞书鹏杰机械，<span class="nowrap">不再另建</span></p>
+      </a>
+      <a class="ticket slot-2" href="https://jobao123.github.io/pending-confirm/">
+        <span class="clip" aria-hidden="true"></span>
+        <span class="no">40</span>
+        <strong>神山风电 2025 维保</strong>
+        <p>不建进飞书</p>
+      </a>
+      <a class="ticket slot-3" href="https://jobao123.github.io/pending-confirm/">
+        <span class="clip" aria-hidden="true"></span>
+        <span class="no">41</span>
+        <strong>长力烘箱 ¥40,228</strong>
+        <p>仍算长力机电科技，<span class="nowrap">票也挂这份</span></p>
+      </a>
+      <a class="ticket slot-4" href="https://jobao123.github.io/pending-confirm/">
+        <span class="clip" aria-hidden="true"></span>
+        <span class="no">42</span>
+        <strong>锐达改造（蓝水）¥26,000</strong>
+        <p>先不催，等 2025 <span class="nowrap">流水再核</span></p>
+      </a>
+      <a class="ticket slot-5" href="https://jobao123.github.io/pending-confirm/">
+        <span class="clip" aria-hidden="true"></span>
+        <span class="no">43</span>
+        <strong>贺利氏废气吸附系统<span class="nowrap">尾款 ¥19,100</span></strong>
+        <p>先不追</p>
+      </a>
+      <a class="ticket slot-6" href="https://jobao123.github.io/pending-confirm/">
+        <span class="clip" aria-hidden="true"></span>
+        <span class="no">44</span>
+        <strong>创格 2025 年期初欠款</strong>
+        <p>按订单汇总记 ¥10,000</p>
+      </a>
+      <a class="ticket slot-7" href="https://jobao123.github.io/pending-confirm/">
+        <span class="clip" aria-hidden="true"></span>
+        <span class="no">45</span>
+        <strong>三江博力两笔来款</strong>
+        <p>先不挂 2025，<span class="nowrap">继续留待认款</span></p>
+      </a>
+
+      </div>
+
+      <div class="pocket">
+        <div class="pocket-shell">
+          <div class="env e1">
+            <b>先接手</b>
+            <span>四家做账月结，10 月<span class="nowrap">尚未开始</span></span>
+          </div>
+          <div class="env e2">
+            <b>先接手</b>
+            <span>危废现场记录，11 月中起<span class="nowrap">一直在等</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="boards">
+        <div class="board g400">
+          <span class="edge" aria-hidden="true"></span>
+          <div class="amt">400万</div>
+          <div class="who">盐城华莱士涂装</div>
+        </div>
+        <div class="board g800">
+          <span class="edge" aria-hidden="true"></span>
+          <div class="amt">800万</div>
+          <div class="who">木木 lab　蓝V 500</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skirting" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+
+  <nav class="catalog" aria-label="目录">
+    <div class="catalog-inner">
+      <h2>每天看</h2>
+      <div class="tabs">
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/d1468d07-8137-4159-bcb3-8eea2967d3cd">今日早报</a>
+        <a href="https://jobao123.github.io/pending-confirm/">待你确认的事</a>
+        <a href="https://jobao123.github.io/mutual-visit/">每日互访</a>
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/5ea3e9e1-2027-4cd5-8296-a31f62c71918">周工作表</a>
+      </div>
+      <h2>主业</h2>
+      <div class="tabs">
+        <a href="https://vcn2px7viuec.feishu.cn/base/IWahbTWgAaYGeYsAFkBcG8kNnBD?table=tbleQ44Ump1brlb8&view=vewO4MttP6">销售台账</a>
+        <a href="https://vcn2px7viuec.feishu.cn/base/XfpKbiHx3aLFRXsgokBcQ37ynoc?table=tbll8uRW4liDvgaZ&view=vewnQA3mwP">采购台账</a>
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/243e2ef3-7b11-47cf-80bc-ac844a4dab10">财务目标和每月流程</a>
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/c2a27b62-75fc-4f93-9488-466dbda8c977">工人保险一览</a>
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/85986489-19db-4c73-9329-45d9426c073b">同同对账</a>
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/cb1f61aa-3c57-48a4-960d-d8a27f2754d8">西安中车的账</a>
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/f5137df1-ddca-4e0e-9ddc-589b4f4782ef">公司知识库规划</a>
+      </div>
+      <h2>自媒体</h2>
+      <div class="tabs">
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/42d51d69-ced3-452c-94e2-48c91b14571c">X 数据看板</a>
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/e55f11c2-a4d8-4433-8fbe-c922f20bdaa6">原创帖库</a>
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/4e895a6d-ddbd-4ee8-bc74-db425d11af7c">jojo の 蒸馏</a>
+        <a href="https://cursor.com/canvas/store-198c75eb-3fa1-48c2-a782-81aafeddf2d4/2920be89-3ed6-4a58-8be0-90dbc5257df5">爆款开头库</a>
+      </div>
+    </div>
+  </nav>
+
+<script>
+(function () {
+  var CONFIRM = "https://jobao123.github.io/pending-confirm/";
+  var DATA_URL = "https://jobao123.github.io/pending-confirm/data.json";
+  var SLOT_COUNT = 8;
+  var FALLBACK = {"updated_at": "2026-11-30T23:15:52+08:00", "open": [{"n": 38, "g": "合同 BOT 以前问过的", "q": "川祥增补（¥4.5 万，HLS-2024-07-11-1）的付款计划第 2 期按原件改成 15%（¥6,750），三期合计回到 ¥45,000？合同金额不变，这份仍按第 9 题标「历史未核」、不催。", "why": "默认：是。原件付款方式写「安装、调试完毕后再付15%」，台账写成 13%（¥5,850），三期只加到 ¥44,100。查过：原件扫描件 OCR、飞书付款计划和合同台账、订单汇总「2024」表第 10 行（川祥两份合计 ¥305,000）。", "src": "合同 BOT｜11/19 补 2025 销售台账", "ifNo": "写按哪个比例", "default": "是"}, {"n": 39, "g": "合同 BOT 以前问过的", "q": "你表里 2025 年的「鹏飞铸钢厂 喷淋塔改造 ¥8,500（2025.2.12 付）」，就是飞书里已有的鹏杰机械 ¥8,500（2026-02-12 承兑到账），不再另建一份？", "why": "默认：是。2025 年开给鹏飞的 ¥7,000、¥1,500 两张票已在 2026-02-11 红冲，同天重开给鹏杰 ¥8,500；银行只有 2026-02-12 这一笔 ¥8,500。查过：你的表格和订单汇总「2025」表第 2 行、飞书发票记录（红冲和重开）、2026 年流水。", "src": "合同 BOT｜11/19 补 2025 销售台账", "ifNo": "写这两单的区别", "default": "是"}, {"n": 40, "g": "合同 BOT 以前问过的", "q": "神山风电 2025 年「喷漆房喷砂房维保 ¥81,500」继续只放在原工作簿，不建进飞书台账（2026-02-14 华神代付的 ¥5,750 维持原记录）？", "why": "默认：是。神山已破产，客户备注写了旧应收留在原工作簿；这单 2025 年收的 ¥40,750、¥30,000 也没记进飞书。查过：订单汇总「2025」表第 6 行、2025-03-07 专票 ¥81,500、飞书神山客户备注和第 7 题记录。", "src": "合同 BOT｜11/19 补 2025 销售台账", "ifNo": "写要不要建、怎么记", "default": "是"}, {"n": 41, "g": "合同 BOT 以前问过的", "q": "长力「烘箱 ¥40,228」这份合同仍算盐城长力机电科技的，2025-08-04 开给「盐城市大丰区长力橡塑有限公司」的那张 ¥40,228 票也挂到这份合同上？", "why": "默认：是。你 11/19 说过跟长力机电科技的合同照常入账；但这张票的购方是长力橡塑，所以先没挂票。查过：你的表格第 16 行、飞书发票记录（同额同日同品名「烘箱制作费」）、飞书客户表（没有长力橡塑）。", "src": "合同 BOT｜11/19 补 2025 销售台账", "ifNo": "写这份算谁的", "default": "是"}, {"n": 42, "g": "合同 BOT 以前问过的", "q": "锐达「改造（蓝水）¥26,000」（2025-05-20，票已开）先不列进催款，等 2025 年流水到了再核有没有收过？", "why": "默认：是。你的表格和订单汇总都没记收款，但没有原件、没有付款条款，2025 年流水也还没有，不能断定没收。查过：你的表格第 12 行、订单汇总、2025-06-30 专票 ¥26,000、2026 年流水（没找到）。", "src": "合同 BOT｜11/19 补 2025 销售台账", "ifNo": "写已收还是要催", "default": "是"}, {"n": 43, "g": "合同 BOT 以前问过的", "q": "贺利氏「废气吸附系统」还差 ¥19,100（客户合同和开票 ¥382,000，已收 ¥362,900；按你实得 ¥150,000 算，你这边也是少 ¥19,100）先不追，挂着等你说？", "why": "默认：是。没有原件、没有付款节点；10/15 的 ¥14,500 你已确认是 11/12 活性炭新票的钱，不算这单。查过：你的表格第 15 行、两张 ¥191,000 专票、飞书付款记录（2025 年两笔按订单汇总补记）。", "src": "合同 BOT｜11/18 原第 5 题的后续，11/19", "ifNo": "写要不要追、追多少", "default": "是"}, {"n": 44, "g": "合同 BOT 以前问过的", "q": "创格（采购）2025 年期初欠款按订单汇总记 ¥10,000？", "why": "默认：是。订单汇总「2025应付」第 19 行写创格应付 ¥10,000（备注「付多少开多少」）；「2026.2供应商应付」第 14 行写截止 2026-02-20 应付 ¥15,200，是不是含今年的货要再对。查过：这两张表、飞书采购台账创格 5 份合同、11/18 创格对账页（当时没找到你说过的金额）。", "src": "合同 BOT｜11/14 第 13 题的后续，11/19", "ifNo": "写正确金额", "default": "是"}, {"n": 45, "g": "合同 BOT 以前问过的", "q": "三江博力 2026-07-17 ¥100,000（摘要「板链输送机」）和 2026-08-14 ¥20,000（摘要「柳汽质保金」）不属于你 2025 表里任何一份合同，先不挂 2025，继续留在待认款？", "why": "默认：是。你 2025 表里三江只有宜化平车、地面输送和三笔小维保，金额和各期都对不上；飞书也没有板链输送机、柳汽的合同。查过：2026 银行流水 7 月第 84 行、 8 月第 57 行，飞书合同台账和付款计划，销项发票（没有同金额的三江票），订单汇总「2025」表。如果是 2024 年的合同，写一下是哪份。", "src": "合同 BOT｜11/19 2026 来款挂 2025 合同", "ifNo": "写这两笔是哪份合同的钱", "default": "是"}]};
+
+  var TITLE_MAP = {
+    "38": { title: "川祥增补第 2 期", note: "改成 15%（¥6,750）" },
+    "39": { title: "鹏飞铸钢厂 ¥8,500", note: "即飞书鹏杰机械，不再另建" },
+    "40": { title: "神山风电 2025 维保", note: "不建进飞书" },
+    "41": { title: "长力烘箱 ¥40,228", note: "仍算长力机电科技，票也挂这份" },
+    "42": { title: "锐达改造（蓝水）¥26,000", note: "先不催，等 2025 流水再核" },
+    "43": { title: "贺利氏废气吸附系统尾款 ¥19,100", note: "先不追" },
+    "44": { title: "创格 2025 年期初欠款", note: "按订单汇总记 ¥10,000" },
+    "45": { title: "三江博力两笔来款", note: "先不挂 2025，继续留待认款" }
+  };
+
+  var COMPOUND_RE = /继续留待认款|不再另建|流水再核|票也挂这份|尚未开始|一直在等|尾款\s*¥[0-9,]+|认款\s*¥[0-9,]+|尾款|认款/g;
+  var COMPOUNDS = ["继续留待认款", "不再另建", "流水再核", "票也挂这份", "尚未开始", "一直在等", "尾款", "认款"];
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function decorate(s) {
+    var str = String(s == null ? "" : s);
+    var out = "";
+    var last = 0;
+    var re = new RegExp(COMPOUND_RE.source, "g");
+    var m;
+    while ((m = re.exec(str))) {
+      out += escapeHtml(str.slice(last, m.index));
+      out += '<span class="nowrap">' + escapeHtml(m[0]) + "</span>";
+      last = m.index + m[0].length;
+    }
+    out += escapeHtml(str.slice(last));
+    return out;
+  }
+
+  function clipAtCompound(s, max) {
+    var text = String(s || "");
+    if (text.length <= max) return text;
+    var cut = max;
+    var i, c, idx;
+    var list = COMPOUNDS.slice().sort(function (a, b) { return b.length - a.length; });
+    for (i = 0; i < list.length; i++) {
+      c = list[i];
+      idx = text.indexOf(c);
+      if (idx !== -1 && idx < cut && idx + c.length > cut) {
+        if (idx + c.length <= max + 4) return text.slice(0, idx + c.length);
+        return text.slice(0, idx).replace(/[，、,\s]+$/g, "") || text.slice(0, max);
+      }
+    }
+    return text.slice(0, max).replace(/[，、,\s]+$/g, "");
+  }
+
+  function cleanParty(s) {
+    return String(s || "")
+      .replace(/^你表里\s*/, "")
+      .replace(/（采购）/g, "")
+      .replace(/\s+/g, " ")
+      .replace(/的$/g, "")
+      .trim();
+  }
+
+  function subjectOf(text) {
+    var s = String(text || "").replace(/（[^）]{0,40}?(?:HLS-|合同号|20\d{2}[.\-]\d{1,2}[.\-]\d{1,2})[^）]{0,40}）/g, "");
+    var cut = s.search(/，?(?:按原件|按订单|就是|继续只|继续留|继续|先不|不建|不再|仍算|改成|要不要|不属于)/);
+    if (cut >= 6) s = s.slice(0, cut);
+    s = s.replace(/[，、\s]+$/g, "").replace(/的$/g, "").replace(/\s+/g, " ").trim();
+    return clipAtCompound(s, 28);
+  }
+
+  function shortNote(text) {
+    var cues = [
+      /不再另建[^，。]{0,12}/,
+      /不建进飞书[^，。]{0,8}/,
+      /先不催[^，。]{0,20}/,
+      /先不追[^，。]{0,12}/,
+      /先不挂[^，。]{0,20}/,
+      /继续留待认款[^，。]{0,8}/,
+      /继续留在待认款[^，。]{0,8}/,
+      /仍算[^，。]{0,24}/,
+      /改成\s*[^，。]{1,20}/,
+      /按订单汇总记\s*[^，。]{0,16}/,
+      /票也挂这份[^，。]{0,8}/,
+      /等\s*20\d{2}[^，。]{0,12}流水再核/
+    ];
+    var i, m, parts, pick;
+    for (i = 0; i < cues.length; i++) {
+      m = text.match(cues[i]);
+      if (m) return clipAtCompound(m[0].replace(/[，、\s]+$/g, ""), 22);
+    }
+    parts = String(text).split(/[，。？?]/).map(function (p) { return p.trim(); }).filter(Boolean);
+    pick = parts.filter(function (p) { return /先不|不建|不再|仍算|改成|按订单|等.*再/.test(p); })[0] || parts[parts.length - 1] || "";
+    return clipAtCompound(pick, 22);
+  }
+
+  function deriveFromQ(q) {
+    var text = String(q || "").replace(/[？?]+$/g, "").trim();
+    if (!text) return { title: "待确认", note: "" };
+    var quote = text.match(/^(.{0,24})「([^」]{2,40})」(.*)$/);
+    var before = quote ? quote[1] : "";
+    if (quote && !/摘要$/.test(before.trim())) {
+      var party = cleanParty(before);
+      var item = quote[2].replace(/（[^）]*\d{4}[^）]*）/g, "").replace(/\s+/g, " ").trim();
+      var rest = quote[3] || "";
+      var title = [party, item].filter(Boolean).join(" ").replace(/\s+/g, " ");
+      var due = rest.match(/还差\s*(¥[0-9,]+)/);
+      if (due && title.indexOf(due[1]) === -1) title += " 尾款 " + due[1];
+      title = clipAtCompound(title, 32);
+      return { title: title, note: shortNote(rest || text) };
+    }
+    return { title: subjectOf(text), note: shortNote(text) };
+  }
+
+  function labelFor(item) {
+    var n = item && item.n != null ? String(item.n) : "";
+    if (TITLE_MAP[n]) return TITLE_MAP[n];
+    return deriveFromQ(item && item.q);
+  }
+
+  function setCalendar() {
+    var parts = new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai",
+      month: "numeric",
+      day: "numeric",
+      weekday: "long"
+    }).formatToParts(new Date());
+    function val(t) {
+      var i;
+      for (i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value;
+      return "";
+    }
+    var md = document.getElementById("cal-md");
+    var dow = document.getElementById("cal-dow");
+    if (md) md.textContent = val("month") + "月" + val("day") + "日";
+    if (dow) dow.textContent = val("weekday");
+  }
+
+  function renderTickets(open) {
+    var root = document.getElementById("tickets");
+    if (!root) return;
+    var items = (Array.isArray(open) ? open : []).filter(function (x) { return x && x.n != null; });
+    var shown = items.slice(0, SLOT_COUNT);
+    var html = "";
+    var i, item, label, n;
+    for (i = 0; i < shown.length; i++) {
+      item = shown[i];
+      label = labelFor(item);
+      n = String(item.n);
+      html += '<a class="ticket slot-' + i + '" href="' + CONFIRM + '">';
+      html += '<span class="clip" aria-hidden="true"></span>';
+      html += '<span class="no">' + escapeHtml(n) + "</span>";
+      html += "<strong>" + decorate(label.title) + "</strong>";
+      if (label.note) html += "<p>" + decorate(label.note) + "</p>";
+      html += "</a>";
+    }
+    root.innerHTML = html;
+  }
+
+  function loadOpen() {
+    var url = DATA_URL + (DATA_URL.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+    return fetch(url, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("http " + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.open)) throw new Error("bad shape");
+      return data.open;
+    }).catch(function () {
+      return FALLBACK.open;
+    });
+  }
+
+  setCalendar();
+  loadOpen().then(renderTickets);
+})();
+</script>
+</body>
+</html>
